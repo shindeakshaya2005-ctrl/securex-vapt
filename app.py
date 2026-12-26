@@ -35,23 +35,23 @@ def init_db():
 @app.route("/", methods=["GET"])
 def index():
     selected_id = request.args.get("scan_id", type=int)
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.row_factory = sqlite3.Row
-        scans = conn.execute("SELECT * FROM scans ORDER BY id DESC").fetchall()
+    current_scan = None
+    findings = []
 
-        current_scan = None
-        findings = []
-        if scans:
-            if selected_id:
-                current_scan = conn.execute("SELECT * FROM scans WHERE id = ?", (selected_id,)).fetchone()
-            if not current_scan:
-                current_scan = scans[0]
-            findings = conn.execute(
-                "SELECT * FROM findings WHERE scan_id = ? ORDER BY cvss DESC",
-                (current_scan["id"],)
-            ).fetchall()
+    if selected_id:
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.row_factory = sqlite3.Row
+            current_scan = conn.execute(
+                "SELECT * FROM scans WHERE id = ?",
+                (selected_id,)
+            ).fetchone()
+            if current_scan:
+                findings = conn.execute(
+                    "SELECT * FROM findings WHERE scan_id = ? ORDER BY cvss DESC",
+                    (current_scan["id"],)
+                ).fetchall()
 
-    return render_template("index.html", scans=scans, current_scan=current_scan, findings=findings)
+    return render_template("index.html", current_scan=current_scan, findings=findings)
 
 
 @app.route("/scan", methods=["POST"])

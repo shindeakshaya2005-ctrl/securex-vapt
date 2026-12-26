@@ -167,36 +167,6 @@
             box-shadow: 0 0 16px color-mix(in oklch, var(--accent) 40%, transparent);
         }
 
-        /* Scan History Sidebar */
-        .history-list .list-group-item {
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            padding: 13px 16px;
-            transition: background 0.12s ease;
-        }
-        .history-list .list-group-item:last-child {
-            border-bottom: none;
-        }
-        .history-list .list-group-item:hover {
-            background: color-mix(in oklch, var(--accent) 8%, transparent);
-        }
-        .history-list .list-group-item.active {
-            background: var(--accent-soft);
-            border-left: 3px solid var(--accent);
-            color: var(--text-primary);
-        }
-        .history-list .list-group-item a {
-            color: inherit;
-        }
-        .history-url {
-            font-size: 15px;
-        }
-        .history-date {
-            font-size: 13px;
-        }
-
         /* Results Table */
         .table-dark-glass {
             --bs-table-bg: transparent;
@@ -317,29 +287,8 @@
     </div>
 
     <div class="row g-4">
-        <!-- Scan History Sidebar -->
-        <div class="col-md-3">
-            <div class="glass-card">
-                <div class="card-header fw-semibold text-uppercase" style="font-size: 13.5px; letter-spacing: 0.5px; color: var(--text-secondary);">
-                    Scan History
-                </div>
-                <ul class="list-group list-group-flush history-list">
-                    {% for scan in scans %}
-                    <li class="list-group-item {% if current_scan and scan.id == current_scan.id %}active{% endif %}">
-                        <a href="{{ url_for('index', scan_id=scan.id) }}" class="text-decoration-none d-block">
-                            <div class="history-url fw-semibold text-truncate">{{ scan.target_url }}</div>
-                            <div class="history-date text-muted-custom">{{ scan.created_at }}</div>
-                        </a>
-                    </li>
-                    {% else %}
-                    <li class="list-group-item text-muted-custom" style="font-size: 15px;">No scans yet.</li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
-
-        <!-- Results Panel -->
-        <div class="col-md-9">
+        <!-- Results Panel (Full Width, No Public History) -->
+        <div class="col-12">
             {% if current_scan %}
             <div class="glass-card">
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
