@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'SDGlitch';
+            src: url("{{ url_for('static', filename='SDGlitch.woff2') }}") format('woff2'),
+                 url("{{ url_for('static', filename='SDGlitch.ttf') }}") format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Latin Modern Sans';
+            src: url("{{ url_for('static', filename='LatinModernSans.woff2') }}") format('woff2'),
+                 url("{{ url_for('static', filename='LatinModernSans.otf') }}") format('opentype'),
+                 url("{{ url_for('static', filename='LatinModernSans.ttf') }}") format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-canvas: #030a06;
+            --surface: rgba(8, 22, 14, 0.82);
+            --surface-solid: #0a1b11;
+            --accent: oklch(53.2% 0.157 131.589);
+            --accent-hover: oklch(60% 0.16 131.589);
+            --accent-soft: color-mix(in oklch, var(--accent) 20%, transparent);
+            --border: color-mix(in oklch, var(--accent) 28%, transparent);
+            --border-subtle: color-mix(in oklch, var(--accent) 14%, transparent);
+            --text-primary: #eefcf3;
+            --text-secondary: #8eb39b;
+            --text-muted: #5a7a65;
+        }
+
+        body {
+            font-family: 'Latin Modern Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16.5px;
+            line-height: 1.55;
+            letter-spacing: 0.2px;
+            background:
+                radial-gradient(700px circle at 20% 8%, color-mix(in oklch, var(--accent) 26%, transparent), transparent 65%),
+                radial-gradient(600px circle at 80% 72%, color-mix(in oklch, var(--accent) 20%, transparent), transparent 60%),
+                radial-gradient(450px circle at 50% 45%, color-mix(in oklch, var(--accent) 12%, transparent), transparent 65%),
+                var(--bg-canvas);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(4, 14, 8, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .brand-heading {
+            font-family: 'SDGlitch', system-ui, sans-serif;
+            font-weight: 400;
+            font-size: 32px !important;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+        }
+        .brand-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            margin-right: 12px;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 45px color-mix(in oklch, var(--accent) 12%, transparent);
+            overflow: hidden;
+        }
+        .glass-card .card-header {
+            background: color-mix(in oklch, var(--accent) 6%, transparent);
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 16px 20px;
+        }
+        .glass-card .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 20px !important;
+        }
+
+        /* Form Inputs */
+        .form-control-dark {
+            background: rgba(2, 10, 5, 0.6);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 11px 15px;
+            font-size: 16px;
+        }
+        .form-control-dark::placeholder {
+            color: var(--text-muted);
+        }
+        .form-control-dark:focus {
+            background: rgba(2, 10, 5, 0.8);
+            border-color: var(--accent);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 25%, transparent);
+        }
+        .form-check-input {
+            background-color: rgba(2, 10, 5, 0.6);
+            border-color: var(--border);
+        }
+        .form-check-input:checked {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+        .form-check-label {
+            color: var(--text-secondary);
+            font-size: 14.5px !important;
+        }
+
+        /* Buttons */
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid color-mix(in oklch, var(--accent) 65%, white);
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 10px 18px;
+            transition: all 0.15s ease;
+        }
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            color: #fff;
+            box-shadow: 0 0 22px color-mix(in oklch, var(--accent) 55%, transparent);
+        }
+        .btn-pdf {
+            background: color-mix(in oklch, var(--accent) 18%, transparent);
+            color: #d9f99d;
+            border: 1px solid color-mix(in oklch, var(--accent) 50%, transparent);
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14.5px;
+            padding: 6px 14px;
+            transition: all 0.15s ease;
+        }
+        .btn-pdf:hover {
+            background: color-mix(in oklch, var(--accent) 34%, transparent);
+            color: #fff;
+            border-color: var(--accent-hover);
+            box-shadow: 0 0 16px color-mix(in oklch, var(--accent) 40%, transparent);
+        }
+
+        /* Scan History Sidebar */
+        .history-list .list-group-item {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 13px 16px;
+            transition: background 0.12s ease;
+        }
+        .history-list .list-group-item:last-child {
+            border-bottom: none;
+        }
+        .history-list .list-group-item:hover {
+            background: color-mix(in oklch, var(--accent) 8%, transparent);
+        }
+        .history-list .list-group-item.active {
+            background: var(--accent-soft);
+            border-left: 3px solid var(--accent);
+            color: var(--text-primary);
+        }
+        .history-list .list-group-item a {
+            color: inherit;
+        }
+        .history-url {
+            font-size: 15px;
+        }
+        .history-date {
+            font-size: 13px;
+        }
+
+        /* Results Table */
+        .table-dark-glass {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-primary);
+            --bs-table-border-color: var(--border-subtle);
+            --bs-table-hover-bg: color-mix(in oklch, var(--accent) 6%, transparent);
+            --bs-table-hover-color: var(--text-primary);
+            margin-bottom: 0;
+        }
+        .table-dark-glass thead th {
+            background: color-mix(in oklch, var(--accent) 7%, transparent);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .table-dark-glass tbody td {
+            padding: 16px;
+            font-size: 15.5px;
+            line-height: 1.55;
+            vertical-align: top;
+            border-color: var(--border-subtle);
+        }
+
+        /* Severity Badges */
+        .sev-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+        }
+        .sev-high {
+            background: rgba(255, 92, 97, 0.16);
+            color: #ff6b6f;
+            border: 1px solid rgba(255, 92, 97, 0.35);
+        }
+        .sev-medium {
+            background: rgba(245, 166, 35, 0.16);
+            color: #f5b942;
+            border: 1px solid rgba(245, 166, 35, 0.35);
+        }
+        .sev-low {
+            background: color-mix(in oklch, var(--accent) 22%, transparent);
+            color: #bef264;
+            border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+        }
+        .sev-info {
+            background: rgba(142, 179, 155, 0.16);
+            color: #d9f99d;
+            border: 1px solid rgba(142, 179, 155, 0.3);
+        }
+
+        .text-fix {
+            color: #bef264;
+        }
+        .text-muted-custom {
+            color: var(--text-secondary) !important;
+        }
+        .finding-cat {
+            font-size: 13.5px;
+        }
+        .evidence-cell {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .empty-alert {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 16px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--accent) 32%, transparent); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: color-mix(in oklch, var(--accent) 52%, transparent); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark navbar-custom mb-4 py-3">
+    <div class="container">
+        <span class="navbar-brand brand-heading mb-0 h1 d-flex align-items-center">
+            <span class="brand-dot"></span>SecureX
+        </span>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <!-- Scan Form -->
+    <div class="glass-card mb-4">
+        <div class="card-body">
+            <h5 class="card-title fw-semibold mb-3">Start New Passive Scan</h5>
+            <form action="{{ url_for('start_scan') }}" method="POST" class="row g-3 align-items-center">
+                <div class="col-md-7">
+                    <input type="text" name="target_url" class="form-control form-control-dark" placeholder="https://example.com" required>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="authorized" id="authorized" required>
+                        <label class="form-check-label" for="authorized">
+                            I am authorized to scan this URL
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-accent">Run Scan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Scan History Sidebar -->
+        <div class="col-md-3">
+            <div class="glass-card">
+                <div class="card-header fw-semibold text-uppercase" style="font-size: 13.5px; letter-spacing: 0.5px; color: var(--text-secondary);">
+                    Scan History
+                </div>
+                <ul class="list-group list-group-flush history-list">
+                    {% for scan in scans %}
+                    <li class="list-group-item {% if current_scan and scan.id == current_scan.id %}active{% endif %}">
+                        <a href="{{ url_for('index', scan_id=scan.id) }}" class="text-decoration-none d-block">
+                            <div class="history-url fw-semibold text-truncate">{{ scan.target_url }}</div>
+                            <div class="history-date text-muted-custom">{{ scan.created_at }}</div>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item text-muted-custom" style="font-size: 15px;">No scans yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="col-md-9">
+            {% if current_scan %}
+            <div class="glass-card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h5 class="mb-0 fw-semibold" style="font-size: 20px;">Results: {{ current_scan.target_url }}</h5>
+                        <small class="text-muted-custom" style="font-size: 14px;">Scanned on {{ current_scan.created_at }} | {{ findings|length }} findings</small>
+                    </div>
+                    <a href="{{ url_for('download_report', scan_id=current_scan.id) }}" class="btn btn-pdf px-3">
+                        Download PDF
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-dark-glass align-middle">
+                        <thead>
+                            <tr>
+                                <th>Severity</th>
+                                <th>CVSS</th>
+                                <th>Finding</th>
+                                <th>Evidence &amp; Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for f in findings %}
+                            <tr>
+                                <td>
+                                    {% if f.severity == 'High' %}
+                                        <span class="sev-badge sev-high">High</span>
+                                    {% elif f.severity == 'Medium' %}
+                                        <span class="sev-badge sev-medium">Medium</span>
+                                    {% elif f.severity == 'Low' %}
+                                        <span class="sev-badge sev-low">Low</span>
+                                    {% else %}
+                                        <span class="sev-badge sev-info">Info</span>
+                                    {% endif %}
+                                </td>
+                                <td class="fw-medium">{{ f.cvss }}</td>
+                                <td>
+                                    <div class="fw-semibold">{{ f.title }}</div>
+                                    <div class="finding-cat text-muted-custom">{{ f.category }}</div>
+                                </td>
+                                <td class="evidence-cell">
+                                    <div><strong class="text-white">Evidence:</strong> <span class="text-muted-custom">{{ f.evidence }}</span></div>
+                                    <div class="text-fix mt-1"><strong>Fix:</strong> {{ f.remediation }}</div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted-custom py-4">No passive security issues detected.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-alert">Enter an authorized URL above to run your first scan.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
